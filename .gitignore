@@ -23,3 +23,6 @@ brief_text*
 .idea/
 .DS_Store
 Thumbs.db
+
+# demo video project (kept out of the submission)
+video/
