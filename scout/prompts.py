@@ -59,8 +59,10 @@ Be strict: a "Data Engineer" is not a "Data Analyst"; a "Sales Engineer" is not 
 Seniority differences do not matter (a Senior Data Analyst IS a Data Analyst)."""
 
 SKILLS_SYSTEM = """Extract the concrete skills each job posting asks for: tools, languages, platforms,
-methods and named domain skills (e.g. SQL, Python, Power BI, AutoCAD, stakeholder management).
-Use short standard names. Do not include degrees, years of experience, perks or job duties.
+specific methods and named domain skills (e.g. SQL, Python, Power BI, AutoCAD, A/B testing,
+stakeholder management). Use short standard names. Do not include degrees, years of experience,
+perks or job duties, and do not return broad fields or the job itself (e.g. "AI", "analytics",
+"data analytics", "data science", "software development", "engineering").
 The descriptions are truncated snippets: only extract skills that are actually written there.
 Return one item per posting_id given, with an empty list if no skills are mentioned."""
 

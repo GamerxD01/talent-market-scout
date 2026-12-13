@@ -35,3 +35,7 @@ def test_keyword_fallback():
     found = keyword_skills("Looking for SQL, Python and Power BI. Tableau nice to have. Let's go!")
     assert {"SQL", "Python", "Power BI", "Tableau"} <= found
     assert "Go" not in found
+
+
+def test_broad_fields_are_not_skills():
+    assert normalise_posting_skills(["AI", "Data Analytics", "data-science", "SQL", "Machine Learning"]) == {"SQL", "Machine Learning"}

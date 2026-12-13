@@ -49,7 +49,10 @@ CANONICAL: dict[str, str] = {
 }
 
 # Words that are not skills; the LLM sometimes returns them anyway.
-NOT_SKILLS = {"", "experience", "degree", "bachelors", "bachelor", "masters", "fulltime", "parttime", "remote", "na", "none"}
+NOT_SKILLS = {"", "experience", "degree", "bachelors", "bachelor", "masters", "fulltime", "parttime", "remote", "na", "none",
+              # broad fields / the job itself: true for every posting, so they say nothing
+              "ai", "artificialintelligence", "analytics", "dataanalytics", "dataanalysis", "datascience",
+              "softwaredevelopment", "softwareengineering", "engineering", "technology", "it"}
 
 
 def fold(skill: str) -> str:
