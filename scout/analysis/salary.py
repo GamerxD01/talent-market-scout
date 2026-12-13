@@ -43,7 +43,28 @@ _MAGNITUDE_RULES: dict[str, list[tuple[float, Period]]] = {
 }
 _DEFAULT_MAGNITUDE = [(200, "hourly"), (1_500, "daily"), (15_000, "monthly")]
 
+# Numbers in these ranges could honestly be either an annual or a monthly figure
+# (INR 2,00,000 = 2 LPA for a fresher, or 2 lakh a month for a senior). With no
+# text clue we cannot tell, so they are left out of the band and counted instead
+# of being guessed.
+AMBIGUOUS_RANGE: dict[str, tuple[float, float]] = {
+    "INR": (100_000, 300_000),
+    "USD": (15_000, 30_000),
+    "GBP": (10_000, 20_000),
+    "EUR": (10_000, 20_000),
+}
+
 _TO_ANNUAL: dict[Period, int] = {"hourly": HOURS_PER_YEAR, "daily": DAYS_PER_YEAR, "monthly": MONTHS_PER_YEAR, "annual": 1}
+
+
+def has_period_clue(text: str) -> bool:
+    return any(pattern.search(text or "") for _, pattern in _TEXT_PATTERNS)
+
+
+def is_ambiguous(value: float, text: str, currency: str) -> bool:
+    """True when the value alone could be annual or monthly and the text does not say."""
+    low, high = AMBIGUOUS_RANGE.get(currency, (0, 0))
+    return low <= value < high and not has_period_clue(text)
 
 
 def detect_period(value: float, text: str, currency: str) -> Period:
@@ -65,8 +86,12 @@ def posting_salary(posting: dict[str, Any], currency: str) -> dict[str, Any] | N
     if not values:
         return None
     raw = sum(values) / len(values)
-    period = detect_period(raw, f"{posting.get('title', '')} {posting.get('description', '')}", currency)
-    return {"posting_id": posting["id"], "raw": raw, "period": period, "annual": raw * _TO_ANNUAL[period]}
+    text = f"{posting.get('title', '')} {posting.get('description', '')}"
+    period = detect_period(raw, text, currency)
+    return {
+        "posting_id": posting["id"], "raw": raw, "period": period, "annual": raw * _TO_ANNUAL[period],
+        "ambiguous": is_ambiguous(raw, text, currency),
+    }
 
 
 def percentile(sorted_values: list[float], q: float) -> float:
@@ -82,8 +107,10 @@ def percentile(sorted_values: list[float], q: float) -> float:
 def salary_stats(records: list[dict[str, Any]], n_postings: int, n_predicted: int, currency: str) -> dict[str, Any]:
     """Median and middle-50% of annual pay after removing impossible values and outliers."""
     lo_bound, hi_bound = ANNUAL_SALARY_BOUNDS.get(currency, DEFAULT_ANNUAL_SALARY_BOUNDS)
-    sane = [r for r in records if lo_bound <= r["annual"] <= hi_bound]
-    dropped_bounds = len(records) - len(sane)
+    clear = [r for r in records if not r.get("ambiguous")]
+    n_ambiguous = len(records) - len(clear)
+    sane = [r for r in clear if lo_bound <= r["annual"] <= hi_bound]
+    dropped_bounds = len(clear) - len(sane)
 
     kept = sane
     if len(sane) >= 8:  # Tukey fences only make sense with a few points
@@ -98,6 +125,7 @@ def salary_stats(records: list[dict[str, Any]], n_postings: int, n_predicted: in
         "n_disclosed": len(records),
         "n_used": len(kept),
         "n_predicted_excluded": n_predicted,
+        "n_ambiguous_period": n_ambiguous,
         "n_dropped_impossible": dropped_bounds,
         "n_dropped_outliers": dropped_outliers,
         "disclosure_share": round(len(records) / n_postings, 3) if n_postings else 0.0,

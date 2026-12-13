@@ -143,6 +143,11 @@ def merge_results(state: ScoutState) -> dict[str, Any]:
             f"Only {salary['n_disclosed']} of {len(postings)} postings disclose pay "
             f"({salary['n_predicted_excluded']} Adzuna-predicted salaries excluded)."
         )
+    if salary.get("n_ambiguous_period"):
+        warnings.append(
+            f"{salary['n_ambiguous_period']} disclosed salaries could be annual or monthly with no clue in the text; "
+            "left out of the pay band rather than guessed."
+        )
     if len(batches) > 1:
         warnings.append(f"Analysed in {len(batches)} parallel batches of up to {ANALYSIS_BATCH_SIZE}.")
     return {"analysis": analysis, "warnings": warnings}

@@ -66,3 +66,14 @@ def test_too_few_salaries_means_no_band():
 def test_no_salaries_at_all():
     s = salary_stats([], n_postings=0, n_predicted=0, currency="INR")
     assert s["median"] is None and s["disclosure_share"] == 0.0
+
+
+def test_ambiguous_annual_or_monthly_is_left_out_not_guessed():
+    # INR 2,00,000 with no clue: 2 LPA (annual) or 2 lakh a month? We don't guess.
+    rec = posting_salary(p(1, 200000), "INR")
+    assert rec["ambiguous"]
+    labelled = posting_salary(p(2, 200000, text="CTC 2 LPA"), "INR")
+    assert not labelled["ambiguous"] and labelled["period"] == "annual"
+    recs = [rec, labelled] + [posting_salary(p(i, 800000), "INR") for i in range(3, 9)]
+    s = salary_stats(recs, n_postings=8, n_predicted=0, currency="INR")
+    assert s["n_ambiguous_period"] == 1 and s["n_used"] == 7
