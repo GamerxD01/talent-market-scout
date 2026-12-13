@@ -95,7 +95,8 @@ def build_facts(analysis: dict[str, Any], location: str) -> list[dict[str, Any]]
             "fact_id": "skills", "n": base, "confidence": confidence_for(top_skills[0]["n_postings"]),
             "evidence": sorted({pid for r in top_skills[:3] for pid in r["posting_ids"][:5]}),
             "numbers": {"postings_with_skills_listed": base, "top_skills_with_share": names},
-            "template": f"Most requested skills across {base} postings: {names}.",
+            "template": f"Most requested skills across {base} postings: {names}. "
+                        "These shares are lower bounds, because Adzuna only returns description snippets.",
         })
     return facts
 
@@ -171,6 +172,11 @@ def write_brief(state: ScoutState, runtime: Runtime) -> dict[str, Any]:
     s = analysis["salary"]
     band = SalaryBand(min=s["p25"] if s["enough_for_band"] else None, max=s["p75"] if s["enough_for_band"] else None, currency=s["currency"])
 
+    # Limits of the data source, stated in every brief so nobody over-reads it.
+    warnings += [
+        "Skill shares are lower bounds: Adzuna returns description snippets, not full job descriptions.",
+        "Hiring outlook uses employer-demand signals only; Adzuna has no candidate-supply data.",
+    ]
     all_warnings = list(state.get("warnings", [])) + warnings
     qa = state.get("qa_log", [])
     brief = MarketBrief(
