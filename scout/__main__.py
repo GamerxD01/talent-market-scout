@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import uuid
@@ -200,6 +201,10 @@ def main(argv: list[str] | None = None) -> None:
         if parser_transcript and _TRANSCRIPT is not None:
             Path(parser_transcript).parent.mkdir(parents=True, exist_ok=True)
             Path(parser_transcript).write_text(json.dumps(_TRANSCRIPT, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Some provider SDKs leave background threads running, which kept the process
+    # alive for ~2 minutes after the brief was saved. Everything is written: exit now.
+    sys.stdout.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":
