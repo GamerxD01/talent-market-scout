@@ -1,25 +1,25 @@
 # Talent Market Brief: Data Analyst — Bangalore
-*Generated 2026-12-13 18:57 UTC from live Adzuna postings.*
+*Generated 2026-12-13 19:05 UTC from live Adzuna postings.*
 
 ## Summary
-The talent market for Data Analyst in Bangalore shows moderate demand with 79 relevant open postings. Pay disclosure is low at 8 percent of postings, making it important to note the limited sample size and confidence.
+There are 79 relevant open postings for this role, driven by 67 different employers with fresh demand. Median disclosed pay is ₹16.8L a year from only 6 postings that state pay, representing low confidence data. Top skills requested include SQL and Python.
 
 ## Hiring outlook: **Competitive**
-Fresh demand and many employers indicate a competitive hiring market.
+The market is competitive due to fresh demand and many employers despite moderate overall volume.
 
 ## Key insights
 | Insight | Confidence | Postings |
 |---|---|---|
-| For volume, there are 79 relevant open postings; 99 percent were posted in the last 30 days and 30 percent in the last 7 days with a median age of 10.3 days. | High | 79 |
-| For employers, 67 different employers are hiring; the most active are Eurofins GSC IT DC (3), Target (2), Cisco (2), Labcorp (2), BlackRock (2). | Medium | 11 |
-| For pay, the median disclosed pay is ₹16.8L a year; the middle 50 percent earn ₹11.9L to ₹19.4L from 6 postings that state pay. | Low | 6 |
-| For pay disclosure, only 8 percent of postings (6 of 79) state their pay; 0 Adzuna-estimated salaries were excluded. | High | 79 |
-| For skills, the most requested across 43 postings are SQL (16 percent), AI (12 percent), Business Intelligence (12 percent), reporting (12 percent), data governance (9 percent), data quality (9 percent). | Low | 43 |
+| There are 79 relevant open postings, with 99% posted in the last 30 days and 30% in the last 7 days at a median age of 10.3 days. | High | 79 |
+| A total of 67 different employers are hiring, led by Eurofins GSC IT DC with 3, and Target, Cisco, Labcorp, and BlackRock with 2 each. | Medium | 11 |
+| Median disclosed pay is ₹16.8L a year, with the middle 50% earning ₹11.9L to ₹19.4L across 6 postings that state pay. | Low | 6 |
+| Only 8% of postings, translating to 6 of 79, state their pay, with 0 Adzuna-estimated salaries excluded. | High | 79 |
+| Across 23 postings, the most requested skills are SQL at 30%, Python at 17%, Power BI at 9%, Power Platform at 9%, PySpark at 9%, and Salesforce at 9%. | Low | 23 |
 
 ## Recommendations
 - **Job title:** Data Analyst
 - **Salary band:** ₹11.9L – ₹19.4L per year (middle 50% of disclosed pay)
-- **Lead the JD with:** SQL, AI, Business Intelligence, reporting, data governance, data quality
+- **Lead the JD with:** SQL, Python, Power BI, Power Platform, PySpark, Salesforce
 
 ## Run notes
 - Postings fetched: 85 · analysed (deduped, relevant): 79
@@ -31,10 +31,10 @@ Fresh demand and many employers indicate a competitive hiring market.
 
 <details><summary>Evidence (Adzuna posting ids per insight)</summary>
 
-- For volume, there are 79 relevant open postings; 99 percent were posted in the l…: 6002220974, 6002218969, 6001440839, 6001429083, 6000814523, 6000805333, 6000805352, 6000805227, 6000804540, 5999171090
-- For employers, 67 different employers are hiring; the most active are Eurofins G…: 5988869388, 5988869393, 5969568911, 6002220974, 5987462482, 6002218969, 5970557610, 6000805333, 6000805352, 5999171090
-- For pay, the median disclosed pay is ₹16.8L a year; the middle 50 percent earn ₹…: 5997996462, 5993596793, 5987233012, 5981042737, 5967974292, 5964494066
-- For pay disclosure, only 8 percent of postings (6 of 79) state their pay; 0 Adzu…: 5997996462, 5993596793, 5987233012, 5981042737, 5967974292, 5964494066
-- For skills, the most requested across 43 postings are SQL (16 percent), AI (12 p…: 5965395340, 5970557610, 5979863810, 5979867013, 5981042737, 5982300432, 5983734064, 5985833675, 5988869388, 5988869393
+- There are 79 relevant open postings, with 99% posted in the last 30 days and 30%…: 6002220974, 6002218969, 6001440839, 6001429083, 6000814523, 6000805333, 6000805352, 6000805227, 6000804540, 5999171090
+- A total of 67 different employers are hiring, led by Eurofins GSC IT DC with 3, …: 5988869388, 5988869393, 5969568911, 6002220974, 5987462482, 6002218969, 5970557610, 6000805333, 6000805352, 5999171090
+- Median disclosed pay is ₹16.8L a year, with the middle 50% earning ₹11.9L to ₹19…: 5997996462, 5993596793, 5987233012, 5981042737, 5967974292, 5964494066
+- Only 8% of postings, translating to 6 of 79, state their pay, with 0 Adzuna-esti…: 5997996462, 5993596793, 5987233012, 5981042737, 5967974292, 5964494066
+- Across 23 postings, the most requested skills are SQL at 30%, Python at 17%, Pow…: 5970557610, 5979867013, 5983734064, 5993596793, 5996767200, 5998119869, 6000805227
 
 </details>

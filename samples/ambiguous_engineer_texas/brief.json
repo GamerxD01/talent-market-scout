@@ -1,13 +1,13 @@
 {
-  "role": "Software Engineer",
+  "role": "Software engineer",
   "location": "Austin, Texas",
-  "generated_at": "2026-12-13 18:59 UTC",
-  "summary": "There is strong demand with 171 relevant open postings in Austin, Texas, reflecting very fresh job listings. Pay has a median disclosed rate of $169k a year with 28% of postings stating their pay.",
+  "generated_at": "2026-12-13 19:06 UTC",
+  "summary": "There is strong demand for Software engineer roles in Austin, Texas with 182 relevant open postings from 86 different employers. Median disclosed pay is $169k a year, though only 28% of postings state their pay. The market stands out with very fresh demand as 100% of roles were posted in the last 30 days.",
   "insights": [
     {
-      "text": "There are 171 relevant open postings; 100% were posted in the last 30 days and 74% in the last 7 days with a median age of 2.8 days.",
+      "text": "There are 182 relevant open postings; 100% were posted in the last 30 days and 71% in the last 7 days with a median age of 3.1 days.",
       "confidence": "High",
-      "n_postings": 171,
+      "n_postings": 182,
       "evidence_posting_ids": [
         "6002718685",
         "6002718616",
@@ -17,19 +17,19 @@
         "6002709028",
         "6002707984",
         "6002705421",
+        "6002637874",
         "6002542882",
         "6002497719",
         "6002443309",
         "6002442420",
         "6002350218",
-        "6002289403",
-        "6002289368"
+        "6002289403"
       ]
     },
     {
-      "text": "76 different employers are hiring; the most active are Oracle (22), Visa (16), Amazon (9), Charles Schwab (8), Accenture (6).",
+      "text": "86 different employers are hiring; the most active are Oracle (22), Visa (16), Amazon (8), Charles Schwab (8), Accenture (6).",
       "confidence": "High",
-      "n_postings": 61,
+      "n_postings": 60,
       "evidence_posting_ids": [
         "6002718685",
         "6002718616",
@@ -49,9 +49,9 @@
       ]
     },
     {
-      "text": "Median disclosed pay is $169k a year; the middle 50% earn $143k to $188k from 43 postings that state pay.",
+      "text": "Median disclosed pay is $169k a year; the middle 50% earn $143k to $184k from 44 postings that state pay.",
       "confidence": "High",
-      "n_postings": 43,
+      "n_postings": 44,
       "evidence_posting_ids": [
         "6002350218",
         "6002289403",
@@ -71,9 +71,9 @@
       ]
     },
     {
-      "text": "Only 28% of postings, specifically 47 of 171, state their pay, while 124 Adzuna-estimated salaries were excluded.",
+      "text": "Only 28% of postings, specifically 50 of 182, state their pay while 132 Adzuna-estimated salaries were excluded.",
       "confidence": "High",
-      "n_postings": 171,
+      "n_postings": 182,
       "evidence_posting_ids": [
         "6002350218",
         "6002289403",
@@ -88,21 +88,24 @@
       ]
     },
     {
-      "text": "Most requested skills across 89 postings are Java (15%), .NET (8%), React (7%), embedded software (6%), Google Cloud (6%), and AI (4%).",
+      "text": "Most requested skills across 62 postings include Java (24%), .NET (11%), Google Cloud (10%), React (10%), SQL (8%), and Android (6%).",
       "confidence": "Medium",
-      "n_postings": 89,
+      "n_postings": 62,
       "evidence_posting_ids": [
         "5976263790",
         "5977120999",
         "5979847430",
         "5979959432",
+        "5981247370",
         "5981925193",
         "5988264055",
-        "5989972318",
         "5991331742",
+        "5992549855",
+        "5992549857",
+        "5992549861",
         "5994795620",
-        "5997954689",
-        "6000301951"
+        "5996234539",
+        "5998545109"
       ]
     }
   ],
@@ -110,36 +113,37 @@
     "job_title": "Senior Software Engineer",
     "salary_band": {
       "min": 142750.0,
-      "max": 188000.0,
+      "max": 184375.0,
       "currency": "USD",
       "period": "annual"
     },
     "top_skills": [
       "Java",
       ".NET",
-      "React",
-      "embedded software",
       "Google Cloud",
-      "AI"
+      "React",
+      "SQL",
+      "Android"
     ]
   },
   "hiring_outlook": {
     "rating": "Hard to fill",
-    "reason": "High volume, fresh demand, and many employers indicate that the role is hard to fill."
+    "reason": "Hard to fill due to high volume, fresh demand, and many active employers competing for talent."
   },
   "run_notes": {
     "questions_asked": [
-      "Which kind of engineer? (software, mechanical, civil) / Which city in Texas are you hiring in? (Austin, Houston, Dallas)"
+      "Which kind of engineer? (software, civil, mechanical, electrical) / Which city in Texas are you targeting? (Austin, Houston, Dallas)"
     ],
     "answers_given": [
       "Software engineer | Austin"
     ],
-    "postings_fetched": 200,
-    "postings_analysed": 171,
+    "postings_fetched": 214,
+    "postings_analysed": 182,
     "broaden_retries_used": 0,
     "assumptions": [],
     "warnings": [
-      "Fetch round 0: 200 fetched, 171 new after dedupe, 171 relevant (0 off-topic and 0 borderline titles dropped). Total relevant: 171.",
+      "Fetch round 0: 214 fetched, 183 new after dedupe, 182 relevant (0 off-topic and 1 borderline titles dropped). Total relevant: 182.",
+      "1 disclosed salaries could be annual or monthly with no clue in the text; left out of the pay band rather than guessed.",
       "Skill shares are lower bounds: Adzuna returns description snippets, not full job descriptions.",
       "Hiring outlook uses employer-demand signals only; Adzuna has no candidate-supply data."
     ]
