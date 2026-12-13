@@ -156,3 +156,19 @@ def test_grounding_check():
     fact = {"template": "Median pay is ₹6.5L; 42 postings.", "numbers": {"n": 42}}
     assert sentence_is_grounded("About 42 postings pay a median of ₹6.5L.", fact)
     assert not sentence_is_grounded("About 50 postings pay ₹7L.", fact)
+
+
+def test_persistent_checkpointer_resumes_after_restart(adzuna, fake_llm, tmp_path):
+    from scout.graph import persistent_checkpointer
+
+    db = str(tmp_path / "cp.db")
+    config = {"configurable": {"thread_id": "persist"}}
+    graph = build_graph(persistent_checkpointer(db))
+    result = graph.invoke({"raw_request": "Engineer, Texas", "auto_approve": True}, config)
+    assert result.get("__interrupt__")
+    del graph  # simulate the process exiting
+
+    fresh = build_graph(persistent_checkpointer(db))  # new connection, new graph
+    assert fresh.get_state(config).next == ("clarify",)
+    result = fresh.invoke(Command(resume="Software engineer, Austin"), config)
+    assert result["brief"].role == "Software Engineer"

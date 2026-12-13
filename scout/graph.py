@@ -43,6 +43,15 @@ def new_checkpointer() -> MemorySaver:
     return MemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=CHECKPOINT_TYPES))
 
 
+def persistent_checkpointer(path: str = ".cache/checkpoints.db"):
+    """SQLite checkpointer: a paused run survives the process exiting (CLI --persist)."""
+    from langgraph.checkpoint.sqlite import SqliteSaver
+
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, check_same_thread=False)
+    return SqliteSaver(conn, serde=JsonPlusSerializer(allowed_msgpack_modules=CHECKPOINT_TYPES))
+
+
 def build_graph(checkpointer=None, store: BaseStore | None = None):
     g = StateGraph(ScoutState)
 
