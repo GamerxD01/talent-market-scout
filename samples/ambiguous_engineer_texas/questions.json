@@ -1,0 +1,14 @@
+{
+  "request": "Engineer, Texas",
+  "thread_id": "ed370324",
+  "clarifications": [
+    {
+      "questions": [
+        "Which kind of engineer? (software, mechanical, civil)",
+        "Which city in Texas are you hiring in? (Austin, Houston, Dallas)"
+      ],
+      "answer": "Software engineer | Austin"
+    }
+  ],
+  "assumptions": []
+}

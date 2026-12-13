@@ -1,0 +1,147 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "generated_at": "2026-12-13 18:59 UTC",
+  "summary": "There is strong demand with 171 relevant open postings in Austin, Texas, reflecting very fresh job listings. Pay has a median disclosed rate of $169k a year with 28% of postings stating their pay.",
+  "insights": [
+    {
+      "text": "There are 171 relevant open postings; 100% were posted in the last 30 days and 74% in the last 7 days with a median age of 2.8 days.",
+      "confidence": "High",
+      "n_postings": 171,
+      "evidence_posting_ids": [
+        "6002718685",
+        "6002718616",
+        "6002718582",
+        "6002718407",
+        "6002709254",
+        "6002709028",
+        "6002707984",
+        "6002705421",
+        "6002542882",
+        "6002497719",
+        "6002443309",
+        "6002442420",
+        "6002350218",
+        "6002289403",
+        "6002289368"
+      ]
+    },
+    {
+      "text": "76 different employers are hiring; the most active are Oracle (22), Visa (16), Amazon (9), Charles Schwab (8), Accenture (6).",
+      "confidence": "High",
+      "n_postings": 61,
+      "evidence_posting_ids": [
+        "6002718685",
+        "6002718616",
+        "6002718582",
+        "6000995570",
+        "5999249878",
+        "5999249844",
+        "6002350218",
+        "6001423456",
+        "6001303317",
+        "5998074900",
+        "5996249563",
+        "5996234539",
+        "6002705421",
+        "5992549855",
+        "5992549861"
+      ]
+    },
+    {
+      "text": "Median disclosed pay is $169k a year; the middle 50% earn $143k to $188k from 43 postings that state pay.",
+      "confidence": "High",
+      "n_postings": 43,
+      "evidence_posting_ids": [
+        "6002350218",
+        "6002289403",
+        "6002285511",
+        "6002045330",
+        "6001423456",
+        "6001359358",
+        "6001330260",
+        "6001303317",
+        "6001300615",
+        "6001190820",
+        "6001140569",
+        "6001012042",
+        "6000995570",
+        "6000935031",
+        "6000673483"
+      ]
+    },
+    {
+      "text": "Only 28% of postings, specifically 47 of 171, state their pay, while 124 Adzuna-estimated salaries were excluded.",
+      "confidence": "High",
+      "n_postings": 171,
+      "evidence_posting_ids": [
+        "6002350218",
+        "6002289403",
+        "6002285511",
+        "6002045330",
+        "6001423456",
+        "6001359358",
+        "6001330260",
+        "6001303317",
+        "6001300615",
+        "6001190820"
+      ]
+    },
+    {
+      "text": "Most requested skills across 89 postings are Java (15%), .NET (8%), React (7%), embedded software (6%), Google Cloud (6%), and AI (4%).",
+      "confidence": "Medium",
+      "n_postings": 89,
+      "evidence_posting_ids": [
+        "5976263790",
+        "5977120999",
+        "5979847430",
+        "5979959432",
+        "5981925193",
+        "5988264055",
+        "5989972318",
+        "5991331742",
+        "5994795620",
+        "5997954689",
+        "6000301951"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Senior Software Engineer",
+    "salary_band": {
+      "min": 142750.0,
+      "max": 188000.0,
+      "currency": "USD",
+      "period": "annual"
+    },
+    "top_skills": [
+      "Java",
+      ".NET",
+      "React",
+      "embedded software",
+      "Google Cloud",
+      "AI"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Hard to fill",
+    "reason": "High volume, fresh demand, and many employers indicate that the role is hard to fill."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "Which kind of engineer? (software, mechanical, civil) / Which city in Texas are you hiring in? (Austin, Houston, Dallas)"
+    ],
+    "answers_given": [
+      "Software engineer | Austin"
+    ],
+    "postings_fetched": 200,
+    "postings_analysed": 171,
+    "broaden_retries_used": 0,
+    "assumptions": [],
+    "warnings": [
+      "Fetch round 0: 200 fetched, 171 new after dedupe, 171 relevant (0 off-topic and 0 borderline titles dropped). Total relevant: 171.",
+      "Skill shares are lower bounds: Adzuna returns description snippets, not full job descriptions.",
+      "Hiring outlook uses employer-demand signals only; Adzuna has no candidate-supply data."
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13 18:57 UTC",
+  "summary": "The talent market for Data Analyst in Bangalore shows moderate demand with 79 relevant open postings. Pay disclosure is low at 8 percent of postings, making it important to note the limited sample size and confidence.",
+  "insights": [
+    {
+      "text": "For volume, there are 79 relevant open postings; 99 percent were posted in the last 30 days and 30 percent in the last 7 days with a median age of 10.3 days.",
+      "confidence": "High",
+      "n_postings": 79,
+      "evidence_posting_ids": [
+        "6002220974",
+        "6002218969",
+        "6001440839",
+        "6001429083",
+        "6000814523",
+        "6000805333",
+        "6000805352",
+        "6000805227",
+        "6000804540",
+        "5999171090",
+        "5998119869",
+        "5997996462",
+        "5996926719",
+        "5996767200",
+        "5996267978"
+      ]
+    },
+    {
+      "text": "For employers, 67 different employers are hiring; the most active are Eurofins GSC IT DC (3), Target (2), Cisco (2), Labcorp (2), BlackRock (2).",
+      "confidence": "Medium",
+      "n_postings": 11,
+      "evidence_posting_ids": [
+        "5988869388",
+        "5988869393",
+        "5969568911",
+        "6002220974",
+        "5987462482",
+        "6002218969",
+        "5970557610",
+        "6000805333",
+        "6000805352",
+        "5999171090",
+        "5996267978"
+      ]
+    },
+    {
+      "text": "For pay, the median disclosed pay is ₹16.8L a year; the middle 50 percent earn ₹11.9L to ₹19.4L from 6 postings that state pay.",
+      "confidence": "Low",
+      "n_postings": 6,
+      "evidence_posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5981042737",
+        "5967974292",
+        "5964494066"
+      ]
+    },
+    {
+      "text": "For pay disclosure, only 8 percent of postings (6 of 79) state their pay; 0 Adzuna-estimated salaries were excluded.",
+      "confidence": "High",
+      "n_postings": 79,
+      "evidence_posting_ids": [
+        "5997996462",
+        "5993596793",
+        "5987233012",
+        "5981042737",
+        "5967974292",
+        "5964494066"
+      ]
+    },
+    {
+      "text": "For skills, the most requested across 43 postings are SQL (16 percent), AI (12 percent), Business Intelligence (12 percent), reporting (12 percent), data governance (9 percent), data quality (9 percent).",
+      "confidence": "Low",
+      "n_postings": 43,
+      "evidence_posting_ids": [
+        "5965395340",
+        "5970557610",
+        "5979863810",
+        "5979867013",
+        "5981042737",
+        "5982300432",
+        "5983734064",
+        "5985833675",
+        "5988869388",
+        "5988869393",
+        "5993596793",
+        "5996767200",
+        "6002220974"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "min": 1187500.0,
+      "max": 1937500.0,
+      "currency": "INR",
+      "period": "annual"
+    },
+    "top_skills": [
+      "SQL",
+      "AI",
+      "Business Intelligence",
+      "reporting",
+      "data governance",
+      "data quality"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Fresh demand and many employers indicate a competitive hiring market."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 85,
+    "postings_analysed": 79,
+    "broaden_retries_used": 0,
+    "assumptions": [],
+    "warnings": [
+      "Fetch round 0: 85 fetched, 79 new after dedupe, 79 relevant (0 off-topic and 0 borderline titles dropped). Total relevant: 79.",
+      "Only 6 of 79 postings disclose pay (0 Adzuna-predicted salaries excluded).",
+      "Skill shares are lower bounds: Adzuna returns description snippets, not full job descriptions.",
+      "Hiring outlook uses employer-demand signals only; Adzuna has no candidate-supply data."
+    ]
+  }
+}
