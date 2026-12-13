@@ -6,6 +6,7 @@ Every number (counts, shares, medians, percentiles) is computed in Python.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any
 
@@ -79,11 +80,13 @@ def analyse_batch(batch: BatchInput) -> dict[str, Any]:
     postings = batch["postings"]
     skills: dict[str, list[str]] = {}
     warnings: list[str] = []
-    for i in range(0, len(postings), SKILL_EXTRACT_CHUNK):
-        chunk_skills, error = _extract_skills(postings[i : i + SKILL_EXTRACT_CHUNK])
-        skills.update(chunk_skills)
-        if error:
-            warnings.append(error)
+    chunks = [postings[i : i + SKILL_EXTRACT_CHUNK] for i in range(0, len(postings), SKILL_EXTRACT_CHUNK)]
+    # the LLM calls for different chunks are independent, so run them side by side
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for chunk_skills, error in pool.map(_extract_skills, chunks):
+            skills.update(chunk_skills)
+            if error:
+                warnings.append(error)
 
     salaries, n_predicted, ages = [], 0, {}
     for p in postings:
