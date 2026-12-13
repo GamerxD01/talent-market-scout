@@ -24,11 +24,11 @@ The core design rule is **numbers in code, words from the LLM**. The LLM parses,
 
 - **Truncated descriptions.** Adzuna gives description snippets only, so skills are undercounted, and the share for each skill is a lower bound.
 - **Pay disclosure.** Many Indian postings don't disclose pay. Adzuna's predicted salaries are excluded on purpose, so bands can rest on few data points. Below 5 disclosed salaries there is no band, and confidence drops.
-- **Pay-period heuristics.** Hourly/monthly vs annual is detected from text, then from magnitude. A monthly number with no text clue can be misread. Tukey outlier removal limits the damage but doesn't eliminate it.
+- **Pay-period heuristics.** Hourly/monthly vs annual is detected from text, then from magnitude. Values that could honestly be either annual or monthly, with no text clue, are excluded and counted rather than guessed. Tukey outlier removal catches most remaining mistakes, but not all.
 - **LLM skill-extraction noise.** The model can return duties as skills or miss some. The canonical map and the once-per-posting count limit the noise, and a keyword fallback covers failures.
 - **Relevance filter misses.** It's title-based (cheap), with an LLM check only for borderline titles, capped at 80. Unusual titles for the right job can be dropped, and generic titles can slip through.
 - **Outlook is demand-side only.** There's no candidate-supply data, so "Hard to fill" means heavy employer competition, not a measured shortage.
-- **Paused runs live in memory.** `MemorySaver` loses them if the process exits.
+- **Paused runs.** `MemorySaver` (the default) loses them if the process exits; `--persist` uses a SQLite checkpointer that survives restarts.
 
 Everything else degrades instead of crashing: API 429/5xx/timeouts are retried and then reported, LLM failures fall back to a second model and then to deterministic code, and zero results produce an honest Low-confidence brief.
 
@@ -37,4 +37,4 @@ Everything else degrades instead of crashing: API 429/5xx/timeouts are retried a
 1. More job sources (LinkedIn/Naukri feeds via licensed APIs, company career pages) to fix truncation and India pay coverage.
 2. Better relevance: embedding similarity between posting and role, instead of title tokens.
 3. An evaluation set of hand-labelled briefs and postings to measure skill-extraction precision/recall and salary-band error.
-4. A SQLite/Postgres checkpointer so paused runs survive restarts, plus a hosted UI.
+4. A Postgres checkpointer and Store for multi-user hosting, plus a deployed UI.

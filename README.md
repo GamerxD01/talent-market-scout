@@ -104,6 +104,8 @@ pytest -q
 | `--thread-id ID` | Choose the checkpoint thread id (default: random) |
 | `--user-id ID` | Key for remembered country/currency (default: `default`) |
 | `--out DIR` | Output folder (default: `outputs/<timestamp>/`) |
+| `--persist` | Use a SQLite checkpointer (`.cache/checkpoints.db`) instead of `MemorySaver`. You can quit at a question and later run `python -m scout --persist --thread-id ID` to answer and continue |
+| `--transcript FILE` | Save a timed JSON transcript of the session (used to replay real runs in the demo video) |
 
 Each run writes `brief.json`, `brief.md` and `questions.json` (the questions asked and your answers).
 
@@ -129,12 +131,16 @@ python -m scout "Engineer, Texas" --auto-approve --out samples/ambiguous_enginee
 
 ## Known limitations
 
-- Adzuna's API returns **description snippets only** (a few hundred characters), so skills are undercounted, especially soft skills and tools mentioned late in a description.
-- **Many Indian postings don't disclose pay**, and Adzuna's own estimates are rightly excluded, so Indian salary bands often rest on a small sample and come out as Medium or Low confidence.
-- Period detection is a heuristic. A monthly figure written without any text clue and sitting near the annual range can be misread.
-- The relevance filter is title-based. Postings with unusual titles for the right job can be dropped, and an LLM check on borderline titles is capped at 80 per round.
-- The outlook measures **demand only**. Adzuna has no candidate-supply data, so "Hard to fill" means "many employers are competing", not a measured talent shortage.
-- `MemorySaver` keeps paused runs in memory. A paused CLI run is lost if the process exits; a database checkpointer would fix that.
+**Mitigated in code:**
+- **Pay period.** Hourly, monthly or annual is read from the text first, then from the size of the number. A value that could honestly be either annual or monthly, with no clue in the text (e.g. INR 2,00,000: 2 LPA, or 2 lakh a month?), is **left out of the band and counted** in the run notes instead of being guessed.
+- **Relevance filter.** It's title-based, with common abbreviations expanded (SDE, SWE, BI, PM...) and an LLM check for up to 120 borderline titles per round.
+- **Paused runs.** `MemorySaver` (the default) keeps paused runs in memory only. `--persist` switches to a SQLite checkpointer, so a run paused at a question survives the process exiting (tested).
+
+**Not solvable with this data source; stated in every brief instead:**
+- **Skills are undercounted.** Adzuna's API returns description snippets of a few hundred characters, not full job descriptions, and scraping the full pages isn't allowed. Skill shares are therefore lower bounds, and every brief says so.
+- **Indian pay is often undisclosed.** Many Indian postings don't state pay, and Adzuna's own estimates are rightly excluded. Bands for Indian roles can rest on a small sample; below 5 disclosed salaries there is no band, and confidence drops.
+- **Outlook is demand-only.** Adzuna has no candidate-supply data, so "Hard to fill" means many employers are competing, not a measured shortage. Every brief notes this.
+- **Postings with unusual titles** for the right job can still be dropped by the title filter.
 
 ## Layout
 
