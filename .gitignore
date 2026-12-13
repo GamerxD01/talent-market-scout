@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# runtime data
+outputs/
+.cache/
+*.db
+
+# never commit the assessment brief
+*.pdf
+brief_text*
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
