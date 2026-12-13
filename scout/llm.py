@@ -37,7 +37,14 @@ def set_overrides(structured=None, tool_model=None) -> None:
 @lru_cache(maxsize=4)
 def _chat_model(provider: str, model: str):
     # temperature 0: we want the same parse / plan for the same request.
-    return init_chat_model(model, model_provider=provider, temperature=0, timeout=60, max_retries=2)
+    # (Current Gemini models use fixed sampling and warn if a temperature is passed.)
+    # Gemini 3 "thinks" by default, which made each call take 30-60 s. These calls are
+    # parsing / extraction, so low reasoning effort keeps a live run to about a minute.
+    if provider == "google_genai":
+        extra = {"reasoning_effort": os.getenv("LLM_REASONING_EFFORT", "low")}
+    else:
+        extra = {"temperature": 0}
+    return init_chat_model(model, model_provider=provider, timeout=60, max_retries=2, **extra)
 
 
 def _main_model():
