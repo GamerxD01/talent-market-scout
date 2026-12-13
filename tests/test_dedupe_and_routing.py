@@ -54,3 +54,10 @@ def test_route_too_few_broadens():
 def test_retry_cap_stops_at_two():
     assert MAX_BROADEN_RETRIES == 2
     assert route_enough_postings({"postings": [], "fetch_retries": 2}) == "enough"
+
+
+def test_title_abbreviations_match():
+    postings = [job(1, "SDE II"), job(2, "Sr. Software Engineers"), job(3, "Civil Engineer")]
+    relevant, borderline, irrelevant = classify_titles(postings, ["Software Engineer"])
+    assert [p["id"] for p in relevant] == ["1", "2"]
+    assert [p["id"] for p in borderline] == ["3"]

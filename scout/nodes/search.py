@@ -159,8 +159,27 @@ _STOP = {"senior", "sr", "junior", "jr", "lead", "principal", "staff", "associat
          "the", "of", "and", "for", "in", "at", "a", "an", "to", "with", "trainee", "intern", "fresher", "level", "entry", "mid"}
 
 
+# Common title abbreviations, expanded so "SDE II" matches "Software Engineer"
+# and "Sr. BI Analyst" matches "Business Intelligence Analyst".
+_ABBREVIATIONS = {
+    "sde": {"software", "development", "engineer"}, "swe": {"software", "engineer"},
+    "sre": {"site", "reliability", "engineer"}, "qa": {"quality", "assurance"},
+    "bi": {"business", "intelligence"}, "ml": {"machine", "learning"}, "ai": {"artificial", "intelligence"},
+    "pm": {"product", "manager"}, "ux": {"user", "experience"}, "ui": {"user", "interface"},
+    "hr": {"human", "resources"}, "devops": {"devops", "engineer"}, "dev": {"developer"},
+    "eng": {"engineer"}, "engg": {"engineer"}, "mgr": {"manager"},
+}
+_PLURALS = {"engineers": "engineer", "developers": "developer", "analysts": "analyst", "managers": "manager"}
+
+
 def title_tokens(title: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9+#]+", (title or "").lower()) if t not in _STOP}
+    tokens: set[str] = set()
+    for t in re.findall(r"[a-z0-9+#]+", (title or "").lower()):
+        if t in _STOP:
+            continue
+        t = _PLURALS.get(t, t)
+        tokens |= _ABBREVIATIONS.get(t, {t})
+    return tokens
 
 
 def norm_key(posting: dict[str, Any]) -> str:
@@ -207,7 +226,7 @@ def classify_titles(postings: list[dict[str, Any]], variants: list[str]) -> tupl
 def _llm_relevance(borderline: list[dict[str, Any]], role: str) -> tuple[list[dict[str, Any]], str | None]:
     if not borderline:
         return [], None
-    sample = borderline[:80]  # one cheap call; the rest are dropped
+    sample = borderline[:120]  # one cheap call; the rest are dropped
     listing = "\n".join(f"{p['id']}: {p['title']} @ {p['company']}" for p in sample)
     try:
         batch = llm.structured(RelevanceBatch, [SystemMessage(RELEVANCE_SYSTEM), HumanMessage(f"Target role: {role}\n\n{listing}")])
