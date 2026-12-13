@@ -68,7 +68,8 @@ BRIEF_SYSTEM = """You write a short talent market brief for a customer success m
 
 You are given FACTS that were computed in code from real job postings. Rules:
 - Use only numbers that appear in the facts, written the same way. Never compute or invent numbers.
-- One plain sentence per fact, in the given order, referencing its fact_id.
+- One plain sentence per fact, in the given order, referencing its fact_id in the fact_id field only.
+  Never mention the fact_id in the sentence itself (no "For volume, ..."); start with the finding.
 - summary: 2-3 sentences: how much demand there is, what it pays (or that pay is rarely disclosed),
   and what stands out. Mention low data honestly if a fact says confidence is Low.
 - recommended_title: pick the clearest title from the observed titles.
